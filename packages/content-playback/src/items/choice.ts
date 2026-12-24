@@ -1,0 +1,142 @@
+import type { ChoiceItem } from "@curio/core";
+
+/**
+ * Straight trivia: four options, one truth.
+ *
+ * Pitched at the person who actually knows this stuff. Nearly every item
+ * anchors on a song anyone would recognise and then asks the harder half of
+ * the question — not "which film is 'Kun Faya Kun' from" but who sang it
+ * beside Rahman, and what the shrine in the video is.
+ *
+ * Credits are the whole substance here, so the rule is: only what is well
+ * established. A song with a contested or crowded credit list is better left
+ * out than asked about wrongly.
+ */
+export const choice: ChoiceItem[] = [
+  /* ── composers ── */
+  { prompt: "Who composed the soundtrack for Rockstar?", options: ["A. R. Rahman", "Pritam", "Amit Trivedi", "Mithoon"], answer: 0 },
+  { prompt: "Who composed Dil Chahta Hai, Kal Ho Naa Ho and Rock On!!?", options: ["Shankar–Ehsaan–Loy", "Vishal–Shekhar", "Pritam", "Salim–Sulaiman"], answer: 0 },
+  { prompt: "Who composed the songs for Gangs of Wasseypur?", options: ["Sneha Khanwalkar", "Amit Trivedi", "Ram Sampath", "Vishal Bhardwaj"], answer: 0 },
+  { prompt: "Who composed Dev.D?", options: ["Amit Trivedi", "Pritam", "Sneha Khanwalkar", "Shantanu Moitra"], answer: 0 },
+  { prompt: "Who composed Jab We Met, Barfi! and Yeh Jawaani Hai Deewani?", options: ["Pritam", "A. R. Rahman", "Amit Trivedi", "Vishal–Shekhar"], answer: 0 },
+  { prompt: "Who composed Om Shanti Om and Dostana?", options: ["Vishal–Shekhar", "Pritam", "Shankar–Ehsaan–Loy", "Sajid–Wajid"], answer: 0 },
+  { prompt: "Who composed the 2012 Agneepath, including 'Chikni Chameli'?", options: ["Ajay–Atul", "Pritam", "Vishal–Shekhar", "Amit Trivedi"], answer: 0 },
+  { prompt: "Who composed Aashiqui 2?", options: ["Mithoon, Jeet Gannguli and Ankit Tiwari", "Pritam", "Vishal–Shekhar", "Amaal Mallik"], answer: 0 },
+  { prompt: "Who composed Rab Ne Bana Di Jodi and Chak De! India?", options: ["Salim–Sulaiman", "Shankar–Ehsaan–Loy", "Pritam", "Vishal–Shekhar"], answer: 0 },
+  { prompt: "Which composer scored 3 Idiots?", options: ["Shantanu Moitra", "Shankar–Ehsaan–Loy", "A. R. Rahman", "Pritam"], answer: 0 },
+  { prompt: "Who composed Delhi Belly's soundtrack?", options: ["Ram Sampath", "Amit Trivedi", "Sneha Khanwalkar", "Pritam"], answer: 0 },
+  { prompt: "Who composed Lootera and Udaan?", options: ["Amit Trivedi", "Shantanu Moitra", "Sachin–Jigar", "Mithoon"], answer: 0 },
+  { prompt: "Which composer did Sanjay Leela Bhansali hand his own films to from Guzaarish onwards?", options: ["Himself", "Ismail Darbar", "Monty Sharma", "Sanjay–Gaurav"], answer: 0, note: "He has composed his own scores since Guzaarish." },
+  { prompt: "Who composed Devdas (2002)?", options: ["Ismail Darbar", "Sanjay Leela Bhansali", "Monty Sharma", "Nadeem–Shravan"], answer: 0 },
+  { prompt: "Who composed Hum Dil De Chuke Sanam?", options: ["Ismail Darbar", "Nadeem–Shravan", "Jatin–Lalit", "A. R. Rahman"], answer: 0 },
+  { prompt: "Vishal Bhardwaj began his career as which of these?", options: ["A music composer", "A cinematographer", "An editor", "A lyricist"], answer: 0 },
+  { prompt: "Who composed Omkara, including 'Beedi'?", options: ["Vishal Bhardwaj", "Sneha Khanwalkar", "Amit Trivedi", "Shantanu Moitra"], answer: 0 },
+  { prompt: "Who composed Raanjhanaa?", options: ["A. R. Rahman", "Krsna Solo", "Sajid–Wajid", "Himesh Reshammiya"], answer: 0 },
+  { prompt: "Which composing duo scored Sairat, then Bollywood's 2012 Agneepath?", options: ["Ajay–Atul", "Sachin–Jigar", "Salim–Sulaiman", "Vishal–Shekhar"], answer: 0 },
+  { prompt: "Who composed the 1990s blockbusters Aashiqui and Raja Hindustani?", options: ["Nadeem–Shravan", "Jatin–Lalit", "Anu Malik", "Viju Shah"], answer: 0 },
+  { prompt: "Which composer worked on Dilwale Dulhania Le Jayenge and Kuch Kuch Hota Hai?", options: ["Jatin–Lalit", "Nadeem–Shravan", "Anu Malik", "Uttam Singh"], answer: 0 },
+  { prompt: "R. D. Burman was the son of which composer?", options: ["S. D. Burman", "Naushad", "Madan Mohan", "Salil Chowdhury"], answer: 0 },
+  { prompt: "Which composer was nicknamed Pancham?", options: ["R. D. Burman", "S. D. Burman", "O. P. Nayyar", "Ravi"], answer: 0 },
+  { prompt: "Who composed Sholay and Yaadon Ki Baaraat?", options: ["R. D. Burman", "Laxmikant–Pyarelal", "Kalyanji–Anandji", "Naushad"], answer: 0 },
+  { prompt: "Which composer's work dominates Guide and Aradhana?", options: ["S. D. Burman", "Shankar–Jaikishan", "Roshan", "Madan Mohan"], answer: 0 },
+  { prompt: "Who composed Mughal-e-Azam?", options: ["Naushad", "Shankar–Jaikishan", "C. Ramchandra", "Roshan"], answer: 0 },
+  { prompt: "Which composer is most associated with Madhubala-era ghazals and Lata's 'Lag Ja Gale'?", options: ["Madan Mohan", "Naushad", "O. P. Nayyar", "Ravi"], answer: 0 },
+
+  /* ── singers ── */
+  { prompt: "Which singer's breakout was 'Tum Hi Ho'?", options: ["Arijit Singh", "Ankit Tiwari", "Atif Aslam", "Armaan Malik"], answer: 0 },
+  { prompt: "Which film gave Shreya Ghoshal her first Hindi playback songs?", options: ["Devdas", "Guru", "Jab We Met", "Om Shanti Om"], answer: 0 },
+  { prompt: "Who sang 'Kun Faya Kun' alongside A. R. Rahman and Javed Ali?", options: ["Mohit Chauhan", "Sonu Nigam", "Rahat Fateh Ali Khan", "Kailash Kher"], answer: 0 },
+  { prompt: "Who sang 'Masakali'?", options: ["Mohit Chauhan", "Sonu Nigam", "KK", "Shaan"], answer: 0 },
+  { prompt: "Which band did Mohit Chauhan front before playback?", options: ["Silk Route", "Indian Ocean", "Euphoria", "Parikrama"], answer: 0 },
+  { prompt: "Who sang 'Aankhon Mein Teri' from Om Shanti Om?", options: ["KK", "Sonu Nigam", "Shaan", "Udit Narayan"], answer: 0 },
+  { prompt: "Who sang 'Jai Ho'?", options: ["Sukhwinder Singh", "Sonu Nigam", "Shaan", "Kailash Kher"], answer: 0 },
+  { prompt: "Which singer is known for 'Allah Ke Bande'?", options: ["Kailash Kher", "Rahat Fateh Ali Khan", "Javed Ali", "Shafqat Amanat Ali"], answer: 0 },
+  { prompt: "Which Pakistani singer sang 'Mitwa' in Kabhi Alvida Naa Kehna?", options: ["Shafqat Amanat Ali", "Atif Aslam", "Rahat Fateh Ali Khan", "Adnan Sami"], answer: 0 },
+  { prompt: "Who sang 'Bhar Do Jholi Meri' in Bajrangi Bhaijaan?", options: ["Adnan Sami", "Rahat Fateh Ali Khan", "Javed Ali", "Kailash Kher"], answer: 0 },
+  { prompt: "Lata Mangeshkar and Asha Bhosle were what to each other?", options: ["Sisters", "Cousins", "Mother and daughter", "Unrelated"], answer: 0 },
+  { prompt: "Which singer was famous for a yodel?", options: ["Kishore Kumar", "Mohammed Rafi", "Mukesh", "Manna Dey"], answer: 0 },
+  { prompt: "Kishore Kumar also did which of these?", options: ["Directed and acted in films", "Composed for Naushad", "Played the sitar professionally", "Ran a recording label only"], answer: 0 },
+  { prompt: "Which playback singer's voice defined Raj Kapoor's screen persona?", options: ["Mukesh", "Kishore Kumar", "Mohammed Rafi", "Manna Dey"], answer: 0 },
+  { prompt: "Which singer is most associated with 'Chaiyya Chaiyya'?", options: ["Sukhwinder Singh", "Sonu Nigam", "Udit Narayan", "Shaan"], answer: 0 },
+  { prompt: "Who sang the female half of 'Agar Tum Saath Ho'?", options: ["Alka Yagnik", "Shreya Ghoshal", "Sunidhi Chauhan", "Neeti Mohan"], answer: 0 },
+  { prompt: "Which singer took 'Ghoomar' from Padmaavat?", options: ["Shreya Ghoshal", "Sunidhi Chauhan", "Neha Kakkar", "Palak Muchhal"], answer: 0 },
+  { prompt: "Who sang 'Kajra Re' with Alisha Chinai and Javed Ali?", options: ["Shankar Mahadevan", "Sonu Nigam", "Sukhwinder Singh", "Udit Narayan"], answer: 0 },
+  { prompt: "Which singer is the voice of 'Beedi' in Omkara?", options: ["Sunidhi Chauhan, with Sukhwinder Singh", "Shreya Ghoshal", "Alisha Chinai", "Rekha Bhardwaj"], answer: 0 },
+  { prompt: "Rekha Bhardwaj is married to which composer?", options: ["Vishal Bhardwaj", "Shankar Mahadevan", "Ehsaan Noorani", "Loy Mendonsa"], answer: 0 },
+  { prompt: "Which singer sang 'Namak Ishq Ka'?", options: ["Rekha Bhardwaj", "Sunidhi Chauhan", "Shreya Ghoshal", "Richa Sharma"], answer: 0 },
+  { prompt: "Which song won Sunidhi Chauhan her first widespread attention as a teenager?", options: ["Ruki Ruki Si Zindagi", "Dhoom Machale", "Sheila Ki Jawani", "Kamli"], answer: 0, note: "From Mast (1999)." },
+  { prompt: "Shankar Mahadevan is best known outside composing for which vocal feat?", options: ["'Breathless', sung in one breath", "A four-octave range", "Beatboxing", "Throat singing"], answer: 0 },
+  { prompt: "Which singer's voice carries 'Sadda Haq'?", options: ["Mohit Chauhan", "Arijit Singh", "Sukhwinder Singh", "Farhan Akhtar"], answer: 0 },
+  { prompt: "Who sang most of Rock On!!'s tracks in character?", options: ["Farhan Akhtar", "Mohit Chauhan", "KK", "Shankar Mahadevan"], answer: 0 },
+
+  /* ── lyricists ── */
+  { prompt: "Who wrote the lyrics for 'Jai Ho'?", options: ["Gulzar", "Javed Akhtar", "Prasoon Joshi", "Irshad Kamil"], answer: 0 },
+  { prompt: "Which lyricist wrote the songs of Omkara?", options: ["Gulzar", "Javed Akhtar", "Irshad Kamil", "Amitabh Bhattacharya"], answer: 0 },
+  { prompt: "Who wrote the lyrics for Taare Zameen Par and Rang De Basanti?", options: ["Prasoon Joshi", "Gulzar", "Javed Akhtar", "Swanand Kirkire"], answer: 0 },
+  { prompt: "Which lyricist works most often with Imtiaz Ali?", options: ["Irshad Kamil", "Gulzar", "Prasoon Joshi", "Kausar Munir"], answer: 0 },
+  { prompt: "Who wrote the lyrics for Dev.D and Udaan?", options: ["Amitabh Bhattacharya", "Irshad Kamil", "Swanand Kirkire", "Gulzar"], answer: 0 },
+  { prompt: "Which lyricist wrote 'Behti Hawa Sa Tha Woh' and won a National Award for it?", options: ["Swanand Kirkire", "Prasoon Joshi", "Amitabh Bhattacharya", "Gulzar"], answer: 0 },
+  { prompt: "Javed Akhtar is the son of which poet?", options: ["Jan Nisar Akhtar", "Sahir Ludhianvi", "Kaifi Azmi", "Majrooh Sultanpuri"], answer: 0 },
+  { prompt: "Which lyricist wrote the songs for Lagaan?", options: ["Javed Akhtar", "Gulzar", "Prasoon Joshi", "Anand Bakshi"], answer: 0 },
+  { prompt: "Which lyricist wrote the songs for Dilwale Dulhania Le Jayenge?", options: ["Anand Bakshi", "Gulzar", "Sameer", "Javed Akhtar"], answer: 0 },
+  { prompt: "Gulzar has also done which of these?", options: ["Directed feature films", "Composed scores", "Sung playback regularly", "Edited features"], answer: 0 },
+
+  /* ── the songs themselves ── */
+  { prompt: "'Kun Faya Kun' was filmed at which shrine?", options: ["Nizamuddin Dargah, Delhi", "Ajmer Sharif", "Haji Ali, Mumbai", "Jama Masjid"], answer: 0 },
+  { prompt: "Which film does 'Arziyan' come from?", options: ["Delhi-6", "Rockstar", "Jodhaa Akbar", "Raanjhanaa"], answer: 0 },
+  { prompt: "'Khwaja Mere Khwaja' belongs to which film?", options: ["Jodhaa Akbar", "Delhi-6", "Rockstar", "Mughal-e-Azam"], answer: 0 },
+  { prompt: "Which film features 'Maula Mere Maula'?", options: ["Anwar", "Gangster", "Woh Lamhe", "Jannat"], answer: 0 },
+  { prompt: "'Ya Ali' comes from which film?", options: ["Gangster", "Anwar", "Jannat", "Awarapan"], answer: 0 },
+  { prompt: "'Emotional Atyachaar' belongs to which soundtrack?", options: ["Dev.D", "Delhi Belly", "Gangs of Wasseypur", "Udaan"], answer: 0 },
+  { prompt: "Which song is the brass-band lament in Dev.D?", options: ["Emotional Atyachaar", "Pardesi", "Nayan Tarse", "Dhol Yaara Dhol"], answer: 0 },
+  { prompt: "'Womaniya' and 'Taar Bijli' belong to which film?", options: ["Gangs of Wasseypur", "Ishqiya", "Dev.D", "Omkara"], answer: 0 },
+  { prompt: "Which film does 'Dil To Bachcha Hai' come from?", options: ["Ishqiya", "Omkara", "Kaminey", "Dedh Ishqiya"], answer: 0 },
+  { prompt: "'Dhan Te Nan' belongs to which film?", options: ["Kaminey", "Omkara", "Ishqiya", "Gangs of Wasseypur"], answer: 0 },
+  { prompt: "Which film features 'Nagada Sang Dhol'?", options: ["Goliyon Ki Raasleela Ram-Leela", "Bajirao Mastani", "Padmaavat", "Devdas"], answer: 0 },
+  { prompt: "'Pinga' pairs which two actresses?", options: ["Deepika Padukone and Priyanka Chopra", "Madhuri Dixit and Aishwarya Rai", "Deepika Padukone and Madhuri Dixit", "Priyanka Chopra and Kareena Kapoor"], answer: 0 },
+  { prompt: "'Dola Re Dola' pairs which two actresses?", options: ["Madhuri Dixit and Aishwarya Rai", "Deepika Padukone and Priyanka Chopra", "Madhuri Dixit and Juhi Chawla", "Aishwarya Rai and Rani Mukerji"], answer: 0 },
+  { prompt: "Which Rang De Basanti song is sung by Naresh Iyer with A. R. Rahman?", options: ["Roobaroo", "Luka Chuppi", "Khalbali", "Khoon Chala"], answer: 0 },
+  { prompt: "Which Rang De Basanti song is a duet between Lata Mangeshkar and A. R. Rahman?", options: ["Luka Chuppi", "Roobaroo", "Tu Bin Bataye", "Khalbali"], answer: 0 },
+  { prompt: "'Genda Phool' belongs to which film?", options: ["Delhi-6", "Rockstar", "Dev.D", "Ishqiya"], answer: 0 },
+  { prompt: "Which song opens Dil Chahta Hai over the drive to Goa?", options: ["Koi Kahe Kehta Rahe", "Dil Chahta Hai", "Woh Ladki Hai Kahan", "Jaane Kyon"], answer: 1 },
+  { prompt: "'Senorita' from Zindagi Na Milegi Dobara was sung by whom?", options: ["The three lead actors", "Shankar Mahadevan alone", "Mohit Chauhan", "Farhan Akhtar alone"], answer: 0 },
+  { prompt: "Which song is the poem Farhan Akhtar recites through Zindagi Na Milegi Dobara?", options: ["There isn't one — the poems are spoken, not sung", "Senorita", "Khaabon Ke Parindey", "Ik Junoon"], answer: 0 },
+  { prompt: "'Apna Time Aayega' is performed in the film by which actor?", options: ["Ranveer Singh", "Siddhant Chaturvedi", "Vijay Varma", "Divine"], answer: 0 },
+  { prompt: "Which two rappers' lives shaped Gully Boy's music?", options: ["Divine and Naezy", "Badshah and Raftaar", "Honey Singh and Badshah", "Emiway and Krsna"], answer: 0 },
+  { prompt: "'Mere Gully Mein' originally appeared where?", options: ["As a Divine and Naezy single, before the film", "Only in the film", "On a Naezy album", "As a Gully Gang mixtape track"], answer: 0 },
+  { prompt: "Which Tamasha song is a duet between Arijit Singh and Alka Yagnik?", options: ["Agar Tum Saath Ho", "Matargashti", "Heer Toh Badi Sad Hai", "Safarnama"], answer: 0 },
+  { prompt: "Which film does 'Tu Hi Re' come from?", options: ["Bombay", "Roja", "Dil Se..", "Rangeela"], answer: 0 },
+  { prompt: "Which Rahman score was his Hindi debut as a composer?", options: ["Roja's Hindi dub", "Rangeela", "Bombay", "Dil Se.."], answer: 1, note: "Rangeela was his first score written for a Hindi film; Roja reached Hindi as a dub." },
+  { prompt: "'Chhaiya Chhaiya' was filmed on top of what?", options: ["A moving train", "A bus", "A ferry", "A lorry"], answer: 0 },
+  { prompt: "Which film does 'Kabhi Kabhi Aditi' come from?", options: ["Jaane Tu... Ya Jaane Na", "Wake Up Sid", "Rock On!!", "Love Aaj Kal"], answer: 0 },
+  { prompt: "'Iktara' belongs to which film?", options: ["Wake Up Sid", "Jaane Tu... Ya Jaane Na", "Barfi!", "Udaan"], answer: 0 },
+  { prompt: "Which film features 'Phir Le Aaya Dil'?", options: ["Barfi!", "Lootera", "Udaan", "Rockstar"], answer: 0 },
+  { prompt: "'Sawaar Loon' comes from which film?", options: ["Lootera", "Barfi!", "Masaan", "Raanjhanaa"], answer: 0 },
+  { prompt: "Which film features 'Moh Moh Ke Dhaage'?", options: ["Dum Laga Ke Haisha", "Tanu Weds Manu Returns", "Bareilly Ki Barfi", "Shuddh Desi Romance"], answer: 0 },
+  { prompt: "'Tu Kisi Rail Si' in Masaan sets whose poem to music?", options: ["Dushyant Kumar", "Gulzar", "Faiz Ahmed Faiz", "Nida Fazli"], answer: 0 },
+  { prompt: "Which Lagaan song greets the gathering clouds?", options: ["Ghanan Ghanan", "O Paalanhaare", "Mitwa", "Radha Kaise Na Jale"], answer: 0 },
+  { prompt: "Which Lagaan song is the devotional one sung in the temple?", options: ["O Paalanhaare", "Ghanan Ghanan", "Chale Chalo", "Mitwa"], answer: 0 },
+  { prompt: "'Maa Tujhhe Salaam' comes from which Rahman album?", options: ["Vande Mataram", "Jana Gana Mana", "Bose", "Connections"], answer: 0 },
+  { prompt: "Which festival is 'Nagada Sang Dhol' danced for?", options: ["Navratri", "Holi", "Diwali", "Eid"], answer: 0 },
+
+  /* ── awards and firsts ── */
+  { prompt: "Which two Oscars did A. R. Rahman win for Slumdog Millionaire?", options: ["Best Original Score and Best Original Song", "Best Original Song and Best Sound", "Best Original Score and Best Editing", "Two for Best Original Song"], answer: 0 },
+  { prompt: "Who shared the Best Original Song Oscar with Rahman?", options: ["Gulzar", "Javed Akhtar", "Sukhwinder Singh", "Prasoon Joshi"], answer: 0 },
+  { prompt: "Which Indian won the Oscar for sound on Slumdog Millionaire?", options: ["Resul Pookutty", "Nakul Kamte", "Biswadeep Chatterjee", "Subash Sahoo"], answer: 0 },
+  { prompt: "Which composer won a National Award for Dev.D's music?", options: ["Amit Trivedi", "Pritam", "Sneha Khanwalkar", "Shantanu Moitra"], answer: 0 },
+  { prompt: "Which singer holds the record for the most Filmfare Best Male Playback awards in the 2010s?", options: ["Arijit Singh", "Sonu Nigam", "Mohit Chauhan", "Atif Aslam"], answer: 0 },
+  { prompt: "Lata Mangeshkar received which of these?", options: ["The Bharat Ratna", "An Academy Award", "A Grammy for Best World Album", "A Palme d'Or"], answer: 0 },
+  { prompt: "Which film won A. R. Rahman the National Award for Best Music Direction in 2012?", options: ["Rockstar", "Delhi-6", "Jodhaa Akbar", "Highway"], answer: 0 },
+
+  /* ── how the music is actually made ── */
+  { prompt: "What does 'playback' mean in Hindi cinema?", options: ["The song is recorded first and mimed to on set", "The song is sung live on set", "The actor dubs their own voice later", "The track is added after release"], answer: 0 },
+  { prompt: "What is an 'item number'?", options: ["A standalone dance number, often by someone not in the plot", "The title song", "The closing credits song", "A song sung by the villain"], answer: 0 },
+  { prompt: "What is a qawwali's defining structure?", options: ["Call and response, building in repetition", "A fixed twelve-bar form", "Strict solo performance", "Unaccompanied singing"], answer: 0 },
+  { prompt: "Which instrument is a qawwali party built around?", options: ["Harmonium", "Sitar", "Sarangi", "Santoor"], answer: 0 },
+  { prompt: "What is a ghazal?", options: ["A poem of couplets, each able to stand alone", "A devotional chant", "A wedding song form", "A narrative ballad"], answer: 0 },
+  { prompt: "What is a mujra?", options: ["A courtesan's performance for an audience", "A wedding dance", "A devotional procession", "A harvest song"], answer: 0 },
+  { prompt: "What is the dholak most associated with?", options: ["Wedding and folk songs", "The film score", "Classical recitals", "Qawwali only"], answer: 0 },
+  { prompt: "In a Hindi film credit, what does a 'music director' do?", options: ["Composes the songs and often the score", "Conducts the orchestra only", "Chooses which songs to licence", "Mixes the final audio"], answer: 0 },
+  { prompt: "Why were Hindi film songs historically released before the film?", options: ["The soundtrack sold the film", "Censor rules required it", "Studios were paid separately for them", "Radio demanded it"], answer: 0 },
+  { prompt: "What is a 'filler' or 'situational' song?", options: ["One written for a moment in the plot rather than as a single", "A song cut before release", "An instrumental", "A reprise over the credits"], answer: 0 },
+];

@@ -18,8 +18,9 @@ import {
 import { hogwartsPack } from "@curio/content-hogwarts";
 import { atlasPack } from "@curio/content-atlas";
 import { bollywoodPack } from "@curio/content-bollywood";
+import { playbackPack } from "@curio/content-playback";
 
-export const PACKS: ContentPack[] = [hogwartsPack, atlasPack, bollywoodPack];
+export const PACKS: ContentPack[] = [hogwartsPack, atlasPack, bollywoodPack, playbackPack];
 
 /** The pack a fresh game starts on. */
 export const DEFAULT_PACK_ID = hogwartsPack.id;
@@ -64,4 +65,4 @@ export function packSummaries(): PackSummary[] {
   }));
 }
 
-export { hogwartsPack, atlasPack, bollywoodPack, validatePack };
+export { hogwartsPack, atlasPack, bollywoodPack, playbackPack, validatePack };
