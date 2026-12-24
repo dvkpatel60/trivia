@@ -1,0 +1,31 @@
+import type { OddOneOutItem } from "@curio/core";
+
+/** Three belong together, one doesn't, and `why` says so on the reveal. */
+export const oddOneOut: OddOneOutItem[] = [
+  { items: ["Lata Mangeshkar", "Asha Bhosle", "Shreya Ghoshal", "Madan Mohan"], answer: 3, why: "The other three sing; Madan Mohan composed." },
+  { items: ["Naushad", "R. D. Burman", "Madan Mohan", "Mukesh"], answer: 3, why: "The other three compose; Mukesh sang." },
+  { items: ["Gulzar", "Javed Akhtar", "Prasoon Joshi", "Shantanu Moitra"], answer: 3, why: "The other three write words; Moitra writes music." },
+  { items: ["Kun Faya Kun", "Arziyan", "Khwaja Mere Khwaja", "Masakali"], answer: 3, why: "The other three are qawwalis." },
+  { items: ["Munni Badnaam Hui", "Sheila Ki Jawani", "Fevicol Se", "Agar Tum Saath Ho"], answer: 3, why: "The other three are item numbers." },
+  { items: ["Rockstar", "Delhi-6", "Jodhaa Akbar", "Barfi!"], answer: 3, why: "Rahman scored the other three; Pritam did Barfi!." },
+  { items: ["Dev.D", "Udaan", "Lootera", "Delhi Belly"], answer: 3, why: "Amit Trivedi scored the other three; Ram Sampath did Delhi Belly." },
+  { items: ["Omkara", "Kaminey", "Haider", "Ishqiya"], answer: 3, why: "Vishal Bhardwaj directed the other three. He scored Ishqiya, but Abhishek Chaubey directed it." },
+  { items: ["Sitar", "Sarangi", "Santoor", "Dholak"], answer: 3, why: "The dholak is a drum; the rest are strings." },
+  { items: ["Harmonium", "Tabla", "Dholak", "Shehnai"], answer: 3, why: "The shehnai is a wind instrument." },
+  { items: ["Tum Hi Ho", "Channa Mereya", "Agar Tum Saath Ho", "Malhari"], answer: 3, why: "The other three are heartbreak; 'Malhari' is a victory dance." },
+  { items: ["Bole Chudiyan", "Ainvayi Ainvayi", "London Thumakda", "Teri Mitti"], answer: 3, why: "The other three are wedding songs." },
+  { items: ["Silk Route", "Indian Ocean", "Euphoria", "Magik"], answer: 3, why: "Magik is the invented band in Rock On!!; the rest are real." },
+  { items: ["Sukhwinder Singh", "Kailash Kher", "Rahat Fateh Ali Khan", "Resul Pookutty"], answer: 3, why: "Pookutty is a sound engineer, not a singer." },
+  { items: ["Ajay–Atul", "Salim–Sulaiman", "Vishal–Shekhar", "Shankar–Ehsaan–Loy"], answer: 2, why: "The others are brothers or a trio; Vishal and Shekhar are simply partners." },
+  { items: ["Aashiqui 2", "Ek Villain", "Awarapan", "Rock On!!"], answer: 3, why: "The other three are Mohit Suri's, and built on their soundtracks." },
+  { items: ["Devdas", "Hum Dil De Chuke Sanam", "Bajirao Mastani", "Barfi!"], answer: 3, why: "The other three are Bhansali's." },
+  { items: ["Mere Sapno Ki Rani", "Roop Tera Mastana", "Yeh Shaam Mastani", "Lag Ja Gale"], answer: 3, why: "Kishore sang the other three; 'Lag Ja Gale' is Lata." },
+  { items: ["Dhak Dhak Karne Laga", "Ek Do Teen", "Choli Ke Peeche", "Kajra Re"], answer: 3, why: "The other three are Madhuri Dixit numbers from the early 90s." },
+  { items: ["Roja", "Bombay", "Dil Se..", "Satya"], answer: 3, why: "Rahman scored the other three; Satya is Vishal Bhardwaj's." },
+  { items: ["Gangs of Wasseypur", "Ishqiya", "Omkara", "Rockstar"], answer: 3, why: "The other three are set in small-town north India and scored that way." },
+  { items: ["Shehnai", "Dholak", "Band baaja", "Sitar"], answer: 3, why: "The other three turn up at a wedding." },
+  { items: ["Mukhda", "Antara", "Taal", "Chorus"], answer: 2, why: "The other three are parts of a song's structure; taal is its rhythmic cycle." },
+  { items: ["Qawwali", "Ghazal", "Thumri", "Dandiya"], answer: 3, why: "The other three are sung forms; dandiya is a dance." },
+  { items: ["Arijit Singh", "Atif Aslam", "Shafqat Amanat Ali", "Rahat Fateh Ali Khan"], answer: 0, why: "The other three are Pakistani singers who sang for Hindi films." },
+  { items: ["Jai Ho", "Chaiyya Chaiyya", "Maa Tujhhe Salaam", "Tum Hi Ho"], answer: 3, why: "Rahman wrote the other three." },
+];
