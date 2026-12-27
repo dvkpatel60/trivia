@@ -3,6 +3,7 @@ import { m } from "motion/react";
 import { ranked, type MischiefReveal, type PlayerState, type PublicGameState } from "@curio/core";
 
 import { Board, PackLeaderIcon, PackVessel, Scene, rise, settle } from "../design/index.js";
+import { fillNames, partnerNames } from "../puzzles/Accord.js";
 
 interface FinalProps {
   game: PublicGameState;
@@ -44,6 +45,81 @@ function asTold(
   return told;
 }
 
+/**
+ * A couple's result, for a game with nobody to beat.
+ *
+ * A podium needs an opponent. One couple playing alone gets a single
+ * plinth and a points total, which measures nothing they care about — so
+ * when the game has one player and the questions had no right answer, the
+ * screen shows how often they matched and then, at length, the ones they
+ * did not.
+ *
+ * The disagreements are the output. Everything else here is scaffolding
+ * around them.
+ */
+function Sync({ game, meId }: { game: PublicGameState; meId: string }) {
+  const me = game.players[meId];
+  const [a, b] = partnerNames(me?.name);
+  const rounds = Object.keys(game.rounds)
+    .map(Number)
+    .sort((x, y) => x - y);
+
+  const items: Array<{ prompt: string; verdict: string; agreed: boolean }> = [];
+  for (const round of rounds) {
+    const questions = game.rounds[round]?.questions ?? [];
+    questions.forEach((question, index) => {
+      const result = me?.rounds[round]?.answers[index];
+      if (!result) return;
+      items.push({
+        prompt: fillNames(question.prompt, a, b),
+        verdict: fillNames(result.message, a, b),
+        agreed: result.fraction >= 0.999,
+      });
+    });
+  }
+
+  const agreed = items.filter((i) => i.agreed).length;
+  const apart = items.filter((i) => !i.agreed);
+
+  return (
+    <>
+      <div className="center stack--tight">
+        <h1 className="num">
+          {agreed} of {items.length}
+        </h1>
+        <p className="lede">
+          {items.length === 0
+            ? "Nothing answered yet."
+            : agreed === items.length
+              ? "You agreed on every single one."
+              : `You read each other ${Math.round((agreed / Math.max(1, items.length)) * 100)}% of the time.`}
+        </p>
+      </div>
+
+      {apart.length > 0 ? (
+        <m.div
+          className="panel stack--tight"
+          variants={rise}
+          initial="hidden"
+          animate="shown"
+          transition={settle}
+        >
+          <span className="eyebrow">Worth talking about</span>
+          <p className="tiny faint">
+            {apart.length === 1 ? "One answer" : `${apart.length} answers`} you saw differently.
+          </p>
+          {apart.map((item, i) => (
+            <div className="panel panel--quiet stack--tight" key={i}>
+              <p className="small">{item.prompt}</p>
+              <p className="lede small">{item.verdict}</p>
+            </div>
+          ))}
+        </m.div>
+      ) : null}
+    </>
+  );
+}
+
 export function Final({ game, meId, onHome }: FinalProps) {
   const reveal = game.mischief;
   /*
@@ -62,6 +138,14 @@ export function Final({ game, meId, onHome }: FinalProps) {
     return () => clearTimeout(timer);
   }, [reveal]);
 
+  /*
+   * One player and no right answers means a couple playing alone, and a
+   * leaderboard has nothing to say about them.
+   */
+  const solo =
+    Object.keys(game.players).length === 1 &&
+    Object.values(game.rounds).every((r) => r.questions.every((q) => q.kind === "accord"));
+
   const players = told && reveal ? asTold(game.players, reveal) : game.players;
   const order = ranked(players);
   const top = order.slice(0, 3);
@@ -79,6 +163,10 @@ export function Final({ game, meId, onHome }: FinalProps) {
         </button>
       }
     >
+      {solo ? (
+        <Sync game={game} meId={meId} />
+      ) : (
+      <>
       <div className="center stack--tight">
         <span className="crown" aria-hidden="true">
           <PackLeaderIcon size={36} />
@@ -117,6 +205,8 @@ export function Final({ game, meId, onHome }: FinalProps) {
       </div>
 
       {reveal && !told ? <Confession game={game} reveal={reveal} meId={meId} /> : null}
+      </>
+      )}
     </Scene>
   );
 }

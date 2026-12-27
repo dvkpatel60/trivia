@@ -33,7 +33,7 @@
  */
 
 /** Which stretch of the playlist a prompt belongs to. */
-export type Side = "warmup" | "habits" | "history" | "honest";
+export type Side = "warmup" | "habits" | "history" | "honest" | "close";
 
 export interface AccordPrompt {
   /** May contain {a} and {b}. */

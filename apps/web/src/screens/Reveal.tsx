@@ -2,6 +2,7 @@ import { useState } from "react";
 import { getKind, type PublicGameState } from "@curio/core";
 
 import { Board, KindIcon, Scene } from "../design/index.js";
+import { fillNames, partnerNames } from "../puzzles/Accord.js";
 
 interface RevealProps {
   game: PublicGameState;
@@ -29,6 +30,15 @@ export function Reveal({ game, meId, round, onNext, onLeave }: RevealProps) {
   const state = game.rounds[round];
   const mine = game.players[meId]?.rounds[round];
   const isHost = game.hostId === meId;
+  /*
+   * A couple's two names, pulled out of their single roster entry.
+   *
+   * Prompts and verdicts in the accord pack carry {a} and {b} rather than
+   * "You" and "Them", which point opposite ways on a shared screen. For
+   * every other pack there is nothing to substitute and this is a no-op.
+   */
+  const [nameA, nameB] = partnerNames(game.players[meId]?.name);
+  const say = (text: string) => fillNames(text, nameA, nameB);
   const last = round + 1 >= game.config.rounds;
 
   const next = async () => {
@@ -103,8 +113,9 @@ export function Reveal({ game, meId, round, onNext, onLeave }: RevealProps) {
                   ) : null}
                 </span>
               </div>
-              <p className="small">{question.prompt}</p>
-              {solution ? <p className="lede small">{solution}</p> : null}
+              <p className="small">{say(question.prompt)}</p>
+              {result?.message ? <p className="lede small">{say(result.message)}</p> : null}
+              {solution && !result?.message ? <p className="lede small">{say(solution)}</p> : null}
             </div>
           );
         })}

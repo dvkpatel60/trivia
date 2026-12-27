@@ -51,6 +51,24 @@ export const loversPack: ContentPack = {
     scenery: ["candles", "embers"],
     display: "cormorant",
   },
+  /*
+   * One couple, one phone, and no clock.
+   *
+   * Everything here is a setup the pack cannot work without. `local` is
+   * the only pacing that passes a single device between two people, and a
+   * live game would hand each of them their own screen, where picking
+   * twice and agreeing with yourself is meaningless.
+   *
+   * The timer and the bonuses go off for a different reason: they are
+   * wrong for what this is for. A couple racing a countdown to earn a
+   * speed bonus on "who finds it harder to ask for help" is the opposite
+   * of the exercise, and a streak multiplier turns knowing each other into
+   * a combo meter.
+   */
+  play: {
+    pacings: ["local"],
+    config: { timerOn: false, speedBonus: false, streakBonus: false, passScreen: false },
+  },
   items: { accord },
 };
 

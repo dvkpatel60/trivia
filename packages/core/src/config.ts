@@ -1,6 +1,6 @@
 import { KIND_IDS } from "./kinds/index.js";
 import { isMischiefMode } from "./mischief.js";
-import type { GameConfig, PuzzleKindId } from "./types.js";
+import type { GameConfig, PackPlay, PuzzleKindId } from "./types.js";
 
 export const DEFAULT_CONFIG: Omit<GameConfig, "packId"> = {
   pacing: "live",
@@ -93,4 +93,20 @@ export function sanitizeConfig(input: unknown, fallbackPackId: string): GameConf
     mischief: isMischiefMode(raw.mischief) ? raw.mischief : base.mischief,
     kinds,
   };
+}
+
+/**
+ * Holds a pack to the way it says it must be played.
+ *
+ * Applied after `sanitizeConfig`, because the pack is only known once the
+ * id has been settled — and it has to be the server that applies it, not
+ * the setup screen, since a crafted request would otherwise start a live
+ * game on a pack that only works with two people sharing one phone.
+ */
+export function applyPackPlay(config: GameConfig, pack: { play?: PackPlay }): GameConfig {
+  const play = pack.play;
+  if (!play) return config;
+  const allowed = play.pacings;
+  const pacing = allowed && !allowed.includes(config.pacing) ? allowed[0] : config.pacing;
+  return { ...config, ...play.config, ...(pacing ? { pacing } : {}) };
 }

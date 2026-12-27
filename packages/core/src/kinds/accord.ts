@@ -43,11 +43,25 @@ export const accord: PuzzleKind<"accord"> = {
     };
   },
 
-  grade(_question, answer) {
+  /*
+   * The message carries both picks, because the disagreements are the
+   * entire point of the evening and a bare "you disagreed" throws away the
+   * only thing worth talking about afterwards.
+   *
+   * It keeps the {a} and {b} placeholders: the two partners' names are not
+   * known here — the engine has no notion of a couple — so the screen that
+   * displays this substitutes them, exactly as it does for the options.
+   */
+  grade(question, answer) {
     if (!answer || answer.a == null || answer.b == null) return NO_ANSWER;
-    return answer.a === answer.b
-      ? { fraction: 1, message: "You agreed." }
-      : { fraction: 0, message: "You disagreed — which is the interesting one." };
+    const pick = (i: number) => question.view.options[i] ?? "—";
+    if (answer.a === answer.b) {
+      return { fraction: 1, message: `You both said ${pick(answer.a)}.` };
+    }
+    return {
+      fraction: 0,
+      message: `{a} said ${pick(answer.a)}. {b} said ${pick(answer.b)}.`,
+    };
   },
 
   describeSolution() {

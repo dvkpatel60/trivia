@@ -17,7 +17,8 @@ export function partnerNames(entry: string | undefined): [string, string] {
   return ["One of you", "The other"];
 }
 
-const fill = (text: string, a: string, b: string) =>
+/** Replaces the partner placeholders. A no-op for every other pack. */
+export const fillNames = (text: string, a: string, b: string) =>
   text.replaceAll("{a}", a).replaceAll("{b}", b);
 
 /**
@@ -46,8 +47,8 @@ export function Accord({ question, locked, onStage, playerName, morphId }: Puzzl
     onStage(first != null && second != null ? { a: first, b: second } : null);
   }, [first, second, onStage]);
 
-  const options = question.view.options.map((o) => fill(o, a, b));
-  const prompt = fill(question.prompt, a, b);
+  const options = question.view.options.map((o) => fillNames(o, a, b));
+  const prompt = fillNames(question.prompt, a, b);
 
   if (handover && second == null) {
     return (

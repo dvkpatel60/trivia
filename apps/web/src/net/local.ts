@@ -8,6 +8,7 @@ import {
   joinGame,
   removePlayer,
   sanitizeConfig,
+  applyPackPlay,
   newGameSeed,
   seedForRound,
   beginQuestion,
@@ -70,7 +71,9 @@ export function createLocalTransport(): Transport {
       try {
         switch (request.op) {
           case "create": {
-            const config = sanitizeConfig(request.config, defaultConfig("hogwarts").packId);
+            const asked = sanitizeConfig(request.config, defaultConfig("hogwarts").packId);
+            const chosen = resolvePack(asked.packId);
+            const config = applyPackPlay({ ...asked, packId: chosen.id }, chosen);
             const code = `LOCAL-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
             const game = createGame({
               code,

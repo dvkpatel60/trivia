@@ -388,7 +388,25 @@ export interface CategorySet {
   categories: Category[];
 }
 
+/**
+ * How a pack wants to be played, for the ones that only work one way.
+ *
+ * Most packs are indifferent: any pacing, any settings, and the host
+ * decides. A pack whose whole premise depends on the setup — two people
+ * sharing one phone, say — would otherwise be selectable in a live game
+ * where it quietly falls apart, so it can say so here and the server will
+ * hold it to it.
+ */
+export interface PackPlay {
+  /** Pacings this pack may be played at. Absent means all of them. */
+  pacings?: Pacing[];
+  /** Settings the pack insists on, applied over whatever the host sent. */
+  config?: Partial<GameConfig>;
+}
+
 export interface ContentPack {
+  /** Present when the pack only makes sense played a particular way. */
+  play?: PackPlay;
   id: string;
   name: string;
   tagline: string;
