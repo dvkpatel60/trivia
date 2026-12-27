@@ -13,6 +13,11 @@ export const SIDES: SideInfo[] = [
   { id: "habits", title: "Side B · How you live", blurb: "The daily evidence." },
   { id: "history", title: "Side C · Your story", blurb: "How this started." },
   { id: "honest", title: "Side D · The honest round", blurb: "Gentle, and the point of the evening." },
+  {
+    id: "close",
+    title: "Side E · Just the two of you",
+    blurb: "Only worth asking when nobody else is in the room.",
+  },
 ];
 
 
@@ -209,5 +214,55 @@ export const playlist: AccordPrompt[] = [
     prompt: "If they had to describe this to a stranger in one word:",
     options: ["Easy", "Funny", "Steady", "Still surprising"],
     side: "honest",
+  },
+
+  /* ── Side E · Just the two of you ───────────────────────────────────── */
+  /*
+   * These only work alone. Every one of them would make a person guard
+   * their answer in front of other couples, which is exactly the thing
+   * that stops the round being any use — so the pack is local-only and
+   * this side exists at the end, where the evening has earned it.
+   */
+  which("Who is more afraid of being left?", "close"),
+  which("Who finds it harder to be looked after?", "close"),
+  which("Who would say they need the other one more?", "close"),
+  which("Who is more likely to keep a worry to themselves?", "close"),
+  which("Who has forgiven more?", "close"),
+  which("Who would struggle more to start again?", "close"),
+  which("Who is more certain about this?", "close"),
+  which("Who finds it easier to say what they feel?", "close"),
+  which("Who is more likely to still be thinking about an argument the next day?", "close"),
+  which("Who has given up more for the other?", "close"),
+  which("Who do you think is happier, right now?", "close"),
+  which("Who would notice first if the other stopped trying?", "close"),
+  {
+    prompt: "The thing one of them is most afraid of hearing:",
+    options: ["That they are too much", "That they are not enough", "That something has changed", "Nothing — they would rather hear it"],
+    side: "close",
+  },
+  {
+    prompt: "When it is hardest between them, what actually helps:",
+    options: ["Saying it straight out", "Sitting with it a while", "Being touched", "Being left alone first"],
+    side: "close",
+  },
+  {
+    prompt: "The thing they have never properly said out loud:",
+    options: ["Thank you", "Sorry", "I was frightened", "There isn't one"],
+    side: "close",
+  },
+  {
+    prompt: "What one of them most wants the other to know tonight:",
+    options: ["That they are proud of them", "That they are not going anywhere", "That they noticed", "That they would choose this again"],
+    side: "close",
+  },
+  {
+    prompt: "What has changed most between them since the start:",
+    options: ["How safe it feels", "How honest it is", "How much is unsaid", "Nothing, and that is the good news"],
+    side: "close",
+  },
+  {
+    prompt: "If one of them could hear the answer to one thing honestly, it would be:",
+    options: ["Are you happy?", "Do you still want this?", "What do you need?", "What have I missed?"],
+    side: "close",
   },
 ];

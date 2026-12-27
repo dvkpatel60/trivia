@@ -18,6 +18,7 @@ import {
   joinGame,
   removePlayer,
   sanitizeConfig,
+  applyPackPlay,
   newGameSeed,
   seedForRound,
   startGame,
@@ -123,8 +124,9 @@ async function handle(body: GameRequest): Promise<Response> {
   switch (body.op) {
     case "create": {
       if (!body.hostId) return fail("hostId is required.", "bad_request", 400);
-      const config = sanitizeConfig(body.config, defaultConfig("hogwarts").packId);
-      const pack = resolvePack(config.packId);
+      const asked = sanitizeConfig(body.config, defaultConfig("hogwarts").packId);
+      const pack = resolvePack(asked.packId);
+      const config = applyPackPlay({ ...asked, packId: pack.id }, pack);
       const code = await claimCode();
       const game = createGame({
         code,
