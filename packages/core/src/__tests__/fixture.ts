@@ -94,5 +94,11 @@ export const fixturePack: ContentPack = {
         answer: 0,
       },
     ],
+    accord: [
+      { prompt: "Who is more likely to {a}?", options: ["{a}", "{b}", "Both", "Neither"] },
+      { prompt: "Who does it first?", options: ["{a}", "{b}", "Both", "Neither"] },
+      { prompt: "Whose turn is it?", options: ["{a}", "{b}", "Both", "Neither"] },
+      { prompt: "retired", options: ["a", "b", "c", "d"], retired: true },
+    ],
   },
 };

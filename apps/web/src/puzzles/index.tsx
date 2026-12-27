@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { PuzzleKindId } from "@curio/core";
 
+import { Accord } from "./Accord.js";
 import { Categorize } from "./Categorize.js";
 import { Choice } from "./Choice.js";
 import { Connections } from "./Connections.js";
@@ -23,6 +24,7 @@ import type { PuzzleProps } from "./types.js";
 type Renderers = { [K in PuzzleKindId]: ComponentType<PuzzleProps<K>> };
 
 export const PUZZLES: Renderers = {
+  accord: Accord,
   choice: Choice,
   truefalse: TrueFalse,
   match: Match,
