@@ -26,6 +26,7 @@ export interface MediaRef {
 }
 
 export type PuzzleKindId =
+  | "accord"
   | "choice"
   | "truefalse"
   | "match"
@@ -123,7 +124,45 @@ export interface ImageChoiceItem {
   art?: GeneratedArt;
 }
 
+/**
+ * A couples prompt: four options and no right answer.
+ *
+ * The score comes from both partners picking the same option as each other,
+ * so nothing here is authored as correct. `prompt` and `options` may contain
+ * `{a}` and `{b}`, which the renderer replaces with the two partners' names
+ * before either of them sees a screen — "You" and "Them" cannot work on a
+ * shared device, because each partner reads them as pointing the other way.
+ */
+export interface AccordItem {
+  prompt: string;
+  options: string[];
+  /** Which stretch of the playlist it belongs to, for ordering. */
+  side?: string;
+  retired?: boolean;
+}
+
+export interface AccordView {
+  options: string[];
+}
+
+export interface AccordSolution {
+  /**
+   * There is no authored answer, and this says so in the type.
+   *
+   * The key exists because `Question` requires one and `toPublicQuestion`
+   * strips it; there is simply nothing secret inside for once.
+   */
+  agreement: true;
+}
+
+/** Both partners' picks, taken in turn on the one device. */
+export interface AccordAnswer {
+  a: number | null;
+  b: number | null;
+}
+
 export interface ItemFor {
+  accord: AccordItem;
   choice: ChoiceItem;
   truefalse: TrueFalseItem;
   match: MatchItem;
@@ -178,6 +217,7 @@ export interface ImageChoiceView {
 }
 
 export interface ViewFor {
+  accord: AccordView;
   choice: ChoiceView;
   truefalse: TrueFalseView;
   match: MatchView;
@@ -232,6 +272,7 @@ export interface ImageChoiceSolution {
 }
 
 export interface SolutionFor {
+  accord: AccordSolution;
   choice: ChoiceSolution;
   truefalse: TrueFalseSolution;
   match: MatchSolution;
@@ -284,6 +325,7 @@ export interface ImageChoiceAnswer {
 }
 
 export interface AnswerFor {
+  accord: AccordAnswer;
   choice: ChoiceAnswer;
   truefalse: TrueFalseAnswer;
   match: MatchAnswer;

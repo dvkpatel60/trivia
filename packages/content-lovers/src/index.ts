@@ -1,12 +1,12 @@
 /**
  * The couples playlist: prompts for agreement scoring.
  *
- * Not a `ContentPack`, and not registered in the pack registry — it cannot
- * be, yet. Every kind the engine ships grades one answer against an authored
- * solution, and these prompts have no solution: the score comes from the two
- * partners picking the same option as each other. That needs a relational
- * grade, which `PuzzleKind.grade(question, answer)` has no way to express.
- * So the content lands first and waits for the mode.
+ * These prompts have no authored solution: the score comes from the two
+ * partners picking the same option as each other. That works as an ordinary
+ * puzzle kind only because the couple shares one device, so both picks
+ * arrive in a single answer and grading stays unary. See `kinds/accord.ts`
+ * in the engine for why scoring agreement across two players would have
+ * been a much larger change.
  *
  * ## Why every prompt is closed
  *
@@ -53,24 +53,10 @@ export interface SideInfo {
   blurb: string;
 }
 
-/**
- * The running order.
- *
- * It escalates on purpose. A pair who open on "who worries more about the
- * future" in front of other couples will close up; the same question four
- * rounds in, after they have been laughing about who loses their keys,
- * is the best question in the set.
- */
-export const SIDES: SideInfo[] = [
-  { id: "warmup", title: "Side A · Warm-up", blurb: "Nothing at stake. Get them laughing." },
-  { id: "habits", title: "Side B · How you live", blurb: "The daily evidence." },
-  { id: "history", title: "Side C · Your story", blurb: "How this started." },
-  { id: "honest", title: "Side D · The honest round", blurb: "Gentle, and the point of the evening." },
-];
-
 /** Substitutes the pair's names into a prompt or option. */
 export function withNames(text: string, a: string, b: string): string {
   return text.replaceAll("{a}", a).replaceAll("{b}", b);
 }
 
-export { playlist } from "./prompts.js";
+export { playlist, SIDES } from "./prompts.js";
+export { loversPack } from "./pack.js";

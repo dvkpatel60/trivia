@@ -22,6 +22,14 @@ export interface PuzzleProps<K extends PuzzleKindId = PuzzleKindId> {
    * regression. Everything else leaves it alone.
    */
   onSubmit?(): void;
+  /**
+   * The answering player's own roster name.
+   *
+   * Only `accord` uses it: a couple joins as one entry, and the two partner
+   * names come out of it so the options can name them rather than saying
+   * "You" and "Them", which point opposite ways on a shared screen.
+   */
+  playerName?: string;
   /** The right answer in prose, available only after the round reveals. */
   solution?: string | null;
   /**

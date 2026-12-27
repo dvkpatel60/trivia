@@ -224,6 +224,7 @@ export function Play({
         locked={locked}
         onStage={stage}
         onSubmit={submit}
+        playerName={game.players[meId]?.name}
         morphId={`answer-${round}-${index}`}
       />
     </Scene>

@@ -1,6 +1,7 @@
 import type { PuzzleKind } from "../kind.js";
 import type { PuzzleKindId } from "../types.js";
 
+import { accord } from "./accord.js";
 import { choice } from "./choice.js";
 import { truefalse } from "./truefalse.js";
 import { match } from "./match.js";
@@ -31,6 +32,7 @@ export const KINDS: Registry = {
   connections,
   sequence,
   imageChoice,
+  accord,
 };
 
 export const KIND_IDS = Object.keys(KINDS) as PuzzleKindId[];
@@ -56,4 +58,5 @@ export {
   connections,
   sequence,
   imageChoice,
+  accord,
 };

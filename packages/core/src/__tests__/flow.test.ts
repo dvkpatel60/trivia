@@ -53,6 +53,9 @@ function correctAnswer(game: GameState, round: number, index: number): unknown {
       return { choice: question.solution.correct };
     case "truefalse":
       return { value: question.solution.correct };
+    /* No authored truth — agreeing with yourself is a correct answer. */
+    case "accord":
+      return { a: 0, b: 0 };
     case "whoAmI":
       return { choice: question.solution.correct, clueIndex: 0 };
     case "unscramble":

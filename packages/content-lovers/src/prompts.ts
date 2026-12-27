@@ -1,4 +1,20 @@
-import type { AccordPrompt } from "./index.js";
+import type { AccordPrompt, SideInfo } from "./index.js";
+
+/**
+ * The running order.
+ *
+ * It escalates on purpose. A pair who open on "who worries more about the
+ * future" in front of other couples will close up; the same question four
+ * rounds in, after they have been laughing about who loses their keys,
+ * is the best question in the set.
+ */
+export const SIDES: SideInfo[] = [
+  { id: "warmup", title: "Side A · Warm-up", blurb: "Nothing at stake. Get them laughing." },
+  { id: "habits", title: "Side B · How you live", blurb: "The daily evidence." },
+  { id: "history", title: "Side C · Your story", blurb: "How this started." },
+  { id: "honest", title: "Side D · The honest round", blurb: "Gentle, and the point of the evening." },
+];
+
 
 /**
  * The four-option spine.

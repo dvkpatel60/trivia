@@ -13,6 +13,7 @@
     "@curio/content-hogwarts": "1.0.0",
     "@curio/content-atlas": "1.0.0",
     "@curio/content-bollywood": "1.0.0",
-    "@curio/content-playback": "1.0.0"
+    "@curio/content-playback": "1.0.0",
+    "@curio/content-lovers": "1.0.0"
   }
 }
